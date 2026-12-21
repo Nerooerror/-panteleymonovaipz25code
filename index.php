@@ -107,7 +107,7 @@ $isCompleted = false;
     <header>
         <div style="background: #f4f4f4; padding: 8px; margin-bottom: 10px;">
             <?php if (isset($_SESSION['is_logged_in']) && $_SESSION['is_logged_in'] === true): ?>
-                Привіт, <?= htmlspecialchars((string) $_SESSION['user_name']) ?>! <a href="logout.php">[Вийти]</a>
+                Привіт, <?= htmlspecialchars((string) $_SESSION['user_name']) ?>! <a href="test_db.php">🔍 Діагностика БД (MySQL)</a> | <a href="logout.php">[Вийти]</a>
             <?php else: ?>
                 Ви увійшли як Гість. <a href="login.php">[Увійти]</a>
             <?php endif; ?>
