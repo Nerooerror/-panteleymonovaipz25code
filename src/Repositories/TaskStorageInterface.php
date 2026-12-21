@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/Task.php';
+require_once __DIR__ . '/../Models/Task.php';
 
 interface TaskStorageInterface
 {

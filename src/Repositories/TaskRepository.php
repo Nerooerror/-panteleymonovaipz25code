@@ -1,9 +1,11 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/Task.php';
+require_once __DIR__ . '/../Models/Task.php';
 require_once __DIR__ . '/TaskStorageInterface.php';
-require_once __DIR__ . '/Exceptions.php';
+require_once __DIR__ . '/../Exceptions/TaskManagerException.php';
+require_once __DIR__ . '/../Exceptions/ValidationException.php';
+require_once __DIR__ . '/../Exceptions/TaskNotFoundException.php';
 
 class TaskRepository implements TaskStorageInterface
 {
