@@ -6,23 +6,57 @@ require_once __DIR__ . '/Task.php';
 interface TaskStorageInterface
 {
     /** Повертає список усіх наявних завдань. @return Task[] */
-    public function findAll(): array;
+    /**
+     * Повертає список завдань конкретного користувача з урахуванням пагінації.
+     *
+     * @return Task[]
+     */
+    public function findAllByUser(int $userId, int $page = 1, int $perPage = 5): array;
 
-    /** Знаходить завдання за його ідентифікатором. */
-    public function findById(int $id): ?Task;
-
-    /** Додає нове завдання до сховища. @throws ValidationException якщо назва або дедлайн не проходять валідацію */
-    public function add(string $title, ?string $deadline = null): Task;
-
-    /** Позначає завдання як виконане. @throws TaskNotFoundException якщо завдання з таким id не існує */
-    public function complete(int $id): bool;
-
-    /** Видаляє завдання зі сховища. @throws TaskNotFoundException якщо завдання з таким id не існує */
-    public function delete(int $id): bool;
+    /**
+     * Повертає загальну кількість завдань користувача.
+     */
+    public function countByUser(int $userId): int;
 
     /** Повертає кількість виконаних завдань. */
-    public function countCompleted(): int;
+    /**
+     * Повертає кількість виконаних завдань користувача.
+     */
+    public function countCompletedByUser(int $userId): int;
 
     /** Повертає кількість прострочених завдань. */
-    public function countOverdue(): int;
+    /**
+     * Повертає кількість прострочених завдань користувача.
+     */
+    public function countOverdueByUser(int $userId): int;
+
+    /** Знаходить завдання за його ідентифікатором. */
+    /**
+     * Знаходить конкретне завдання за id та перевіряє право власності користувача.
+     */
+    public function findByIdAndUser(int $id, int $userId): ?Task;
+
+    /** Додає нове завдання до сховища. @throws ValidationException якщо назва або дедлайн не проходять валідацію */
+    /**
+     * Додає нове завдання до бази даних.
+     *
+     * @throws ValidationException
+     */
+    public function add(int $userId, string $title, ?string $deadline = null): Task;
+
+    /** Позначає завдання як виконане. @throws TaskNotFoundException якщо завдання з таким id не існує */
+    /**
+     * Позначає завдання як виконане.
+     *
+     * @throws TaskNotFoundException
+     */
+    public function complete(int $id, int $userId): bool;
+
+    /** Видаляє завдання зі сховища. @throws TaskNotFoundException якщо завдання з таким id не існує */
+    /**
+     * Видаляє завдання користувача з бази даних.
+     *
+     * @throws TaskNotFoundException
+     */
+    public function delete(int $id, int $userId): bool;
 }
